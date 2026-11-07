@@ -1,0 +1,20 @@
+{
+  "name": "trifluis-portfolio-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "陪拍作品展示小程序 · PC 端作品集镜像与云开发同步工具",
+  "scripts": {
+    "check": "node scripts/check-miniapp.mjs && node scripts/check-less.mjs",
+    "check:miniapp": "node scripts/check-miniapp.mjs",
+    "check:styles": "node scripts/check-less.mjs",
+    "sync:pull": "node scripts/sync-portfolio.mjs pull",
+    "sync:push": "node scripts/sync-portfolio.mjs push",
+    "sync:status": "node scripts/sync-portfolio.mjs status",
+    "sync:migrate-legacy": "node scripts/sync-portfolio.mjs migrate-legacy"
+  },
+  "devDependencies": {
+    "@cloudbase/node-sdk": "^3.0.0",
+    "less": "^4.9.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "getOpenId",
+  "version": "1.0.0",
+  "description": "返回当前用户 openid，用于管理员鉴权",
+  "main": "index.js",
+  "dependencies": {}
+}

@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+
+# 云开发密钥（绝不能提交）
+.env
+
+# 本地作品集镜像里的原图（大文件，按需自行备份）
+portfolio/images/
+
+# 微信开发者工具构建产物与本地配置
+miniprogram_npm/
+project.private.config.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
