@@ -1,0 +1,30 @@
+@import '/variable.less';
+
+.page-samples {
+  height: 100vh;
+  background: @color-bg;
+  display: flex;
+  flex-direction: column;
+}
+
+.samples-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.loading-more,
+.no-more {
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 22rpx;
+  color: @color-text-disabled;
+}
+
+.empty-wrap {
+  padding-top: 40rpx;
+}
+
+// 给自定义 tabbar 留出空间
+.bottom-pad {
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}

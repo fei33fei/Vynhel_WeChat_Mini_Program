@@ -1,0 +1,108 @@
+@import '/variable.less';
+
+.tab-bar {
+  display: flex;
+  height: 110rpx;
+  background: @color-bg-card;
+  border-top: 1rpx solid @color-divider;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6rpx;
+    color: @color-text-disabled;
+
+    &.active {
+      color: @color-primary;
+      .icon-home .roof,
+      .icon-home .body,
+      .icon-samples .cell,
+      .icon-schedule .cal-top,
+      .icon-schedule .cal-line {
+        background: @color-primary;
+      }
+      .tab-text {
+        color: @color-primary;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .tab-text {
+    font-size: 20rpx;
+    color: @color-text-disabled;
+  }
+
+  // ===== 首页图标（房子）=====
+  .icon-home {
+    width: 44rpx;
+    height: 44rpx;
+    position: relative;
+    .roof {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 22rpx solid transparent;
+      border-right: 22rpx solid transparent;
+      border-bottom: 18rpx solid @color-text-disabled;
+    }
+    .body {
+      position: absolute;
+      bottom: 0; left: 8rpx;
+      width: 28rpx;
+      height: 24rpx;
+      background: @color-text-disabled;
+      border-radius: 4rpx;
+    }
+  }
+
+  // ===== 样片图标（2x2 网格）=====
+  .icon-samples {
+    width: 44rpx;
+    height: 44rpx;
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rpx;
+      width: 100%;
+      height: 100%;
+      .cell {
+        background: @color-text-disabled;
+        border-radius: 4rpx;
+      }
+    }
+  }
+
+  // ===== 日程图标（日历）=====
+  .icon-schedule {
+    width: 44rpx;
+    height: 44rpx;
+    .cal-outline {
+      width: 100%;
+      height: 100%;
+      border: 2rpx solid @color-text-disabled;
+      border-radius: 6rpx;
+      position: relative;
+      padding-top: 10rpx;
+      .cal-top {
+        position: absolute;
+        top: -2rpx;
+        left: -2rpx;
+        right: -2rpx;
+        height: 10rpx;
+        background: @color-text-disabled;
+        border-radius: 4rpx 4rpx 0 0;
+      }
+      .cal-line {
+        height: 3rpx;
+        background: @color-text-disabled;
+        margin: 4rpx 6rpx;
+      }
+    }
+  }
+}

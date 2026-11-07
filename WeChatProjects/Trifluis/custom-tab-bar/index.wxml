@@ -1,0 +1,34 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{ list }}"
+    wx:key="pagePath"
+    class="tab-item {{ selected === index ? 'active' : '' }}"
+    data-index="{{ index }}"
+    bindtap="onTabTap"
+  >
+    <view class="tab-icon">
+      <!-- 首页 -->
+      <view wx:if="{{ item.iconKey === 'home' }}" class="icon-home">
+        <view class="roof"></view>
+        <view class="body"></view>
+      </view>
+      <!-- 样片 -->
+      <view wx:elif="{{ item.iconKey === 'samples' }}" class="icon-samples">
+        <view class="grid-2x2">
+          <view class="cell"></view><view class="cell"></view>
+          <view class="cell"></view><view class="cell"></view>
+        </view>
+      </view>
+      <!-- 日程 -->
+      <view wx:else class="icon-schedule">
+        <view class="cal-outline">
+          <view class="cal-top"></view>
+          <view class="cal-line l1"></view>
+          <view class="cal-line l2"></view>
+          <view class="cal-line l3"></view>
+        </view>
+      </view>
+    </view>
+    <view class="tab-text">{{ item.text }}</view>
+  </view>
+</view>

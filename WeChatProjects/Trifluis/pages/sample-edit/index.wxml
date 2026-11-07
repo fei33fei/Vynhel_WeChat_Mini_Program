@@ -1,0 +1,51 @@
+<view class="page-edit">
+  <!-- ===== 选图 ===== -->
+  <view class="block">
+    <view class="block-title">
+      作品照片
+      <text class="block-tip">第一张为封面，可多选</text>
+    </view>
+
+    <view class="img-grid">
+      <view class="img-item" wx:for="{{ images }}" wx:key="localPath">
+        <image
+          class="img"
+          src="{{ item.localPath }}"
+          mode="aspectFill"
+          data-index="{{ index }}"
+          bindtap="onPreviewImage"
+        ></image>
+        <view wx:if="{{ index === 0 }}" class="cover-tag">封面</view>
+        <view class="img-del" data-index="{{ index }}" catchtap="onRemoveImage">×</view>
+      </view>
+
+      <view wx:if="{{ images.length < maxImages }}" class="img-add" bindtap="onChooseImages">
+        <view class="img-add-plus"></view>
+        <view class="img-add-text">添加照片</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 标题 ===== -->
+  <view class="block">
+    <view class="block-title">
+      标题
+      <text class="block-tip">{{ titleLength }}/{{ maxTitle }}</text>
+    </view>
+    <input
+      class="title-input"
+      maxlength="{{ maxTitle }}"
+      placeholder="例如：午后花园 · 复古胶片"
+      value="{{ title }}"
+      bindinput="onTitleInput"
+    />
+  </view>
+
+  <!-- ===== 提交 ===== -->
+  <view class="submit-bar">
+    <button class="btn-submit" loading="{{ submitting }}" disabled="{{ submitting }}" bindtap="onSubmit">
+      发布样片
+    </button>
+    <view class="submit-tip">发布后会出现在样片页左上角瀑布流中</view>
+  </view>
+</view>

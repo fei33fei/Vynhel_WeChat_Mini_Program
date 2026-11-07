@@ -1,0 +1,24 @@
+<view class="cal-header">
+  <view class="cal-nav" bindtap="onPrev">‹</view>
+  <view class="cal-title">{{ title }}</view>
+  <view class="cal-nav" bindtap="onNext">›</view>
+</view>
+<view class="cal-weekdays">
+  <view wx:for="{{ weekdays }}" wx:key="*this" class="weekday">{{ item }}</view>
+</view>
+<view class="cal-grid">
+  <block wx:for="{{ matrix }}" wx:for-item="row" wx:for-index="rowIdx" wx:key="rowIdx">
+    <view
+      wx:for="{{ row }}"
+      wx:for-item="cell"
+      wx:for-index="colIdx"
+      wx:key="colIdx"
+      class="{{ cell.cellClass }}"
+      data-datestr="{{ cell.dateStr }}"
+      bindtap="onCellTap"
+    >
+      <view class="day-text">{{ cell.day }}</view>
+      <view wx:if="{{ cell.isCurrentMonth && cell.dateStr && cell.available }}" class="dot"></view>
+    </view>
+  </block>
+</view>

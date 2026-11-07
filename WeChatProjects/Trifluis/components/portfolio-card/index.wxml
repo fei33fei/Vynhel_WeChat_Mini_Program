@@ -1,0 +1,16 @@
+<view class="portfolio-card" wx:if="{{ article }}">
+  <view wx:if="{{ article.meta }}" class="article-meta">{{ article.meta }}</view>
+  <view wx:if="{{ article.title }}" class="article-title">{{ article.title }}</view>
+  <view class="tag-row" wx:if="{{ article.tags && article.tags.length }}">
+    <view wx:for="{{ article.tags }}" wx:key="*this" class="tag">{{ item }}</view>
+  </view>
+  <rich-text wx:if="{{ article.content }}" class="rich-text-content" nodes="{{ article.content }}"></rich-text>
+  <image
+    wx:for="{{ article.imageFileIds }}"
+    wx:key="*this"
+    src="{{ item }}"
+    mode="widthFix"
+    lazy-load
+    class="article-image"
+  ></image>
+</view>

@@ -1,0 +1,42 @@
+<view class="page-detail">
+  <block wx:if="{{ loading }}">
+    <view class="sk-line"></view>
+    <view class="sk-img"></view>
+  </block>
+
+  <block wx:elif="{{ work }}">
+    <!-- 标题区 -->
+    <view class="head">
+      <view class="title">{{ work.title }}</view>
+      <view class="meta">
+        <text>{{ work.dateText }}</text>
+        <text class="dot">·</text>
+        <text>{{ work.count }} 张照片</text>
+      </view>
+    </view>
+
+    <!-- 这一组图片 -->
+    <view class="gallery">
+      <image
+        wx:for="{{ work.imageFileIds }}"
+        wx:key="*this"
+        class="photo"
+        src="{{ item }}"
+        mode="widthFix"
+        data-index="{{ index }}"
+        bindtap="onPreviewImage"
+      ></image>
+    </view>
+
+    <!-- 管理员操作 -->
+    <view wx:if="{{ isAdmin }}" class="admin-bar">
+      <button class="btn-del" bindtap="onDelete">删除这组作品</button>
+    </view>
+
+    <view class="bottom-pad"></view>
+  </block>
+
+  <block wx:else>
+    <empty-state text="作品不存在" desc="它可能已被删除"></empty-state>
+  </block>
+</view>

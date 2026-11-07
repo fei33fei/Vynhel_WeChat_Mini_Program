@@ -1,0 +1,41 @@
+<view class="wf">
+  <!-- 骨架屏 -->
+  <block wx:if="{{skeleton}}">
+    <view class="wf-col">
+      <view class="sk-cell" wx:for="{{[0, 1, 2]}}" wx:key="*this">
+        <view class="sk-thumb"></view>
+      </view>
+    </view>
+    <view class="wf-col">
+      <view class="sk-cell" wx:for="{{[0, 1, 2]}}" wx:key="*this">
+        <view class="sk-thumb"></view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 正式内容 -->
+  <block wx:else>
+    <view class="wf-col">
+      <block wx:for="{{leftCol}}" wx:key="key">
+        <!-- 左上角：发布样片占位格（管理员可见） -->
+        <view
+          wx:if="{{item.type === 'publish'}}"
+          class="wf-publish"
+          style="height: {{item.size}}px"
+          bindtap="onPublishTap"
+          hover-class="wf-publish-hover"
+        >
+          <view class="wf-publish-plus"></view>
+          <view wx:if="{{ publishText }}" class="wf-publish-text">{{ publishText }}</view>
+        </view>
+        <work-card wx:else work="{{item}}" bind:open="onOpen"></work-card>
+      </block>
+    </view>
+
+    <view class="wf-col">
+      <block wx:for="{{rightCol}}" wx:key="key">
+        <work-card work="{{item}}" bind:open="onOpen"></work-card>
+      </block>
+    </view>
+  </block>
+</view>

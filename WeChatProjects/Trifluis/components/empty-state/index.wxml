@@ -1,0 +1,7 @@
+<view class="empty-state">
+  <view class="empty-icon">
+    <view class="empty-circle"></view>
+  </view>
+  <view class="empty-text">{{ text }}</view>
+  <view wx:if="{{ desc }}" class="empty-desc">{{ desc }}</view>
+</view>
