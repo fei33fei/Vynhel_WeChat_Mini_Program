@@ -1,0 +1,61 @@
+@import '/variable.less';
+
+.wc {
+  background: @color-bg-card;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+
+  .wc-cover {
+    position: relative;
+    width: 100%;
+    background: @color-divider;
+    overflow: hidden;
+  }
+
+  .wc-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  // 图片数量角标（一个作品有多张照片时）
+  .wc-count {
+    position: absolute;
+    right: 10rpx;
+    bottom: 10rpx;
+    padding: 2rpx 12rpx;
+    border-radius: 999rpx;
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 30rpx;
+  }
+
+  .wc-body {
+    padding: 12rpx 14rpx 14rpx;
+  }
+
+  // 标题固定两行高度，瀑布流算高度才能对齐
+  .wc-title {
+    font-size: 26rpx;
+    line-height: 36rpx;
+    height: 72rpx;
+    color: @color-text;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .wc-meta {
+    margin-top: 4rpx;
+    height: 30rpx;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    color: @color-text-disabled;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "work-waterfall": "/components/work-waterfall/index",
+    "empty-state": "/components/empty-state/index"
+  },
+  "navigationBarBackgroundColor": "#f5f1eb",
+  "navigationBarTitleText": "样片",
+  "navigationBarTextStyle": "black"
+}

@@ -1,82 +1,89 @@
-import Message from 'tdesign-miniprogram/message/index';
-import request from '~/api/request';
+import { getProfile, getHomeArticles } from '~/api/home';
 
-// 获取应用实例
-// const app = getApp()
+const WECHAT_ID = 'san_shui_photo'; // TODO: 替换为真实微信号（spec §八 Q2）
 
 Page({
   data: {
-    enable: false,
-    swiperList: [],
-    cardInfo: [],
-    // 发布
-    motto: 'Hello World',
-    userInfo: {},
-    hasUserInfo: false,
-    canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    canIUseGetUserProfile: false,
-    canIUseOpenData: wx.canIUse('open-data.type.userAvatarUrl') && wx.canIUse('open-data.type.userNickName'), // 如需尝试获取用户信息可改为false
+    profile: null,
+    articles: [],
+    loading: true,
   },
-  // 生命周期
-  async onReady() {
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
 
-    this.setData({
-      cardInfo: cardRes.data,
-      focusCardInfo: cardRes.data.slice(0, 3),
-      swiperList: swiperRes.data,
+  onLoad() {
+    this.fetchData();
+  },
+
+  onShow() {
+    // 同步 tabbar 选中态
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 0 });
+    }
+  },
+
+  onPullDownRefresh() {
+    this.fetchData().finally(() => {
+      wx.stopPullDownRefresh();
     });
   },
-  onLoad(option) {
-    if (wx.getUserProfile) {
-      this.setData({
-        canIUseGetUserProfile: true,
-      });
+
+  onShareAppMessage() {
+    const p = this.data.profile || {};
+    return {
+      title: `三水 Trifluis · ${p.slogan || '陪拍作品展示'}`,
+      path: '/pages/home/index',
+    };
+  },
+
+  // 把 cloud:// 开头的 fileID 转换成 https 链接
+  async resolveCloudUrls(urls) {
+    if (!wx.cloud) return urls;
+    const cloudIds = urls.filter((u) => u && u.startsWith('cloud://'));
+    if (!cloudIds.length) return urls;
+    try {
+      const r = await wx.cloud.getTempFileURL({ fileList: cloudIds });
+      const map = {};
+      (r.fileList || []).forEach((f) => { if (f.status === 0) map[f.fileID] = f.tempFileURL; });
+      return urls.map((u) => (u && u.startsWith('cloud://') ? map[u] || u : u));
+    } catch (e) {
+      console.warn('[home] resolveCloudUrls failed:', e);
+      return urls;
     }
-    if (option.oper) {
-      let content = '';
-      if (option.oper === 'release') {
-        content = '发布成功';
-      } else if (option.oper === 'save') {
-        content = '保存成功';
+  },
+
+  async fetchData() {
+    this.setData({ loading: true });
+    try {
+      const [profile, articles] = await Promise.all([getProfile(), getHomeArticles()]);
+
+      // 转换头像 fileID
+      let avatarUrl = (profile && profile.avatarFileId) || '';
+      if (avatarUrl.startsWith('cloud://')) {
+        const urls = await this.resolveCloudUrls([avatarUrl]);
+        avatarUrl = urls[0] || avatarUrl;
       }
-      this.showOperMsg(content);
+
+      const next = {
+        profile: profile ? { ...profile, avatarFileId: avatarUrl } : null,
+        articles: articles || [],
+      };
+      this.setData(next);
+      // 缓存到全局，供 tabbar 分享等使用
+      const app = getApp();
+      app.globalData.profile = next.profile;
+    } catch (err) {
+      console.error('[home] fetchData failed:', err);
+      wx.showToast({ title: '加载失败，下拉重试', icon: 'none' });
+    } finally {
+      this.setData({ loading: false });
     }
   },
-  onRefresh() {
-    this.refresh();
-  },
-  async refresh() {
-    this.setData({
-      enable: true,
-    });
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
 
-    setTimeout(() => {
-      this.setData({
-        enable: false,
-        cardInfo: cardRes.data,
-        swiperList: swiperRes.data,
-      });
-    }, 1500);
-  },
-  showOperMsg(content) {
-    Message.success({
-      context: this,
-      offset: [120, 32],
-      duration: 4000,
-      content,
-    });
-  },
-  goRelease() {
-    wx.navigateTo({
-      url: '/pages/release/index',
+  onContactTap() {
+    wx.setClipboardData({
+      data: WECHAT_ID,
+      success: () => {
+        wx.showToast({ title: '微信号已复制', icon: 'success' });
+      },
     });
   },
 });

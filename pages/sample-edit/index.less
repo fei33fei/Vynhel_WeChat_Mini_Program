@@ -1,0 +1,159 @@
+@import '/variable.less';
+
+.page-edit {
+  min-height: 100vh;
+  background: @color-bg;
+  padding: 24rpx 24rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.block {
+  background: @color-bg-card;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+
+  .block-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: @color-text;
+    margin-bottom: 20rpx;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    .block-tip {
+      font-size: 22rpx;
+      font-weight: 400;
+      color: @color-text-disabled;
+    }
+  }
+}
+
+// ===== 图片选择 =====
+.img-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+
+  .img-item {
+    position: relative;
+    width: 200rpx;
+    height: 200rpx;
+    border-radius: 12rpx;
+    overflow: hidden;
+    background: @color-divider;
+
+    .img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 2rpx 12rpx;
+      background: rgba(166, 124, 82, 0.92);
+      color: #fff;
+      font-size: 20rpx;
+      border-bottom-right-radius: 10rpx;
+    }
+
+    .img-del {
+      position: absolute;
+      right: 8rpx;
+      top: 8rpx;
+      width: 40rpx;
+      height: 40rpx;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 30rpx;
+      line-height: 38rpx;
+      text-align: center;
+    }
+  }
+
+  .img-add {
+    width: 200rpx;
+    height: 200rpx;
+    border-radius: 12rpx;
+    background: @color-bg-soft;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .img-add-plus {
+      position: relative;
+      width: 48rpx;
+      height: 48rpx;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        background: @color-text-sub;
+        border-radius: 4rpx;
+      }
+
+      &::before {
+        left: 50%;
+        top: 0;
+        width: 5rpx;
+        height: 48rpx;
+        margin-left: -2.5rpx;
+      }
+
+      &::after {
+        top: 50%;
+        left: 0;
+        height: 5rpx;
+        width: 48rpx;
+        margin-top: -2.5rpx;
+      }
+    }
+
+    .img-add-text {
+      margin-top: 14rpx;
+      font-size: 22rpx;
+      color: @color-text-sub;
+    }
+  }
+}
+
+// ===== 标题输入 =====
+.title-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  background: @color-bg-soft;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: @color-text;
+}
+
+// ===== 提交 =====
+.submit-bar {
+  padding-top: 12rpx;
+
+  .btn-submit {
+    background: @color-primary;
+    color: #fff;
+    border-radius: 999rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 88rpx;
+    height: 88rpx;
+  }
+
+  .submit-tip {
+    margin-top: 18rpx;
+    text-align: center;
+    font-size: 22rpx;
+    color: @color-text-disabled;
+  }
+}

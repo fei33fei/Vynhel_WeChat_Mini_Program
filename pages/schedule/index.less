@@ -1,0 +1,76 @@
+@import '/variable.less';
+
+.page-schedule {
+  min-height: 100vh;
+  background: @color-bg;
+  padding-bottom: 40rpx;
+}
+
+.schedule-detail {
+  margin: 20rpx 24rpx;
+  background: @color-bg-card;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  min-height: 280rpx;
+
+  .detail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28rpx;
+    padding-bottom: 24rpx;
+    border-bottom: 2rpx dashed @color-divider;
+
+    .detail-date {
+      font-size: 34rpx;
+      font-weight: 700;
+      color: @color-text;
+    }
+    .detail-weekday {
+      font-size: 24rpx;
+      color: @color-text-disabled;
+    }
+  }
+
+  .detail-section {
+    margin-bottom: 28rpx;
+  }
+  .detail-label {
+    font-size: 22rpx;
+    color: @color-text-muted;
+    margin-bottom: 12rpx;
+  }
+  .detail-value {
+    font-size: 28rpx;
+    color: @color-text;
+    font-weight: 500;
+  }
+
+  .time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16rpx;
+    .time-slot {
+      padding: 12rpx 28rpx;
+      background: @color-bg-soft;
+      color: @color-primary;
+      border-radius: 32rpx;
+      font-size: 24rpx;
+      font-weight: 500;
+    }
+  }
+
+  .empty-tip {
+    text-align: center;
+    padding: 48rpx 0;
+    color: @color-text-disabled;
+    font-size: 26rpx;
+  }
+
+  .placeholder {
+    text-align: center;
+    padding: 60rpx 0;
+    color: @color-text-disabled;
+    font-size: 26rpx;
+  }
+}

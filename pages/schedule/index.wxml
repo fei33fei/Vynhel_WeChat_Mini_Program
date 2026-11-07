@@ -1,0 +1,32 @@
+<view class="page-schedule">
+  <calendar-month
+    yearMonth="{{ yearMonth }}"
+    scheduleMap="{{ scheduleMap }}"
+    selectedDate="{{ selectedDate }}"
+    bind:monthchange="onMonthChange"
+    bind:dayselect="onDaySelect"
+  ></calendar-month>
+
+  <view class="schedule-detail">
+    <block wx:if="{{ detailDate }}">
+      <view class="detail-head">
+        <view class="detail-date">{{ detailDate }}</view>
+        <view class="detail-weekday">{{ detailWeekday }}</view>
+      </view>
+      <block wx:if="{{ hasSchedule }}">
+        <view class="detail-section">
+          <view class="detail-label">所在城市</view>
+          <view class="detail-value">{{ detailCity }}</view>
+        </view>
+        <view class="detail-section">
+          <view class="detail-label">可约时段</view>
+          <view class="time-slots">
+            <view wx:for="{{ detailSlots }}" wx:key="*this" class="time-slot">{{ item }}</view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-tip">今日暂无可约时段</view>
+    </block>
+    <view wx:else class="placeholder">点击上方日期查看可约时段</view>
+  </view>
+</view>

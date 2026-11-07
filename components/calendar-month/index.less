@@ -1,0 +1,101 @@
+@import '/variable.less';
+
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx 16rpx;
+  background: @color-bg-card;
+
+  .cal-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: @color-text;
+  }
+  .cal-nav {
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44rpx;
+    color: @color-text-sub;
+    border-radius: 50%;
+  }
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: @color-bg-card;
+  padding: 0 24rpx 12rpx;
+  .weekday {
+    text-align: center;
+    font-size: 22rpx;
+    color: @color-text-disabled;
+    padding: 8rpx 0;
+  }
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: @color-bg-card;
+  padding: 0 24rpx 24rpx;
+  gap: 4rpx;
+
+  .cal-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 26rpx;
+    color: @color-text;
+    border-radius: 50%;
+    margin: 4rpx;
+    position: relative;
+
+    &.other {
+      color: @color-text-faded;
+      .dot { display: none; }
+    }
+    &.today {
+      border: 2rpx solid @color-primary;
+      color: @color-primary;
+      font-weight: 600;
+    }
+    &.past {
+      color: @color-text-faded;
+      text-decoration: line-through;
+      .dot { display: none; }
+    }
+    &.available {
+      color: @color-text;
+      .dot {
+        position: absolute;
+        bottom: 8rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 10rpx;
+        height: 10rpx;
+        border-radius: 50%;
+        background: @color-primary;
+      }
+    }
+    &.unavailable {
+      color: @color-text-faded;
+      text-decoration: line-through;
+      .dot { display: none; }
+    }
+    &.selected {
+      background: @color-text !important;
+      color: #fff !important;
+      border-color: @color-text !important;
+      font-weight: 600;
+      .dot {
+        background: #fff;
+      }
+    }
+  }
+}

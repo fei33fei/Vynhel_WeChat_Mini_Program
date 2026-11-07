@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陪拍作品展示小程序 - 原型图</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #e8e0d5 0%, #d4c5b0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #2c2825;
+  }
+  .stage { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .label-panel { color: #4a3f35; max-width: 220px; }
+  .label-panel h1 { font-size: 22px; margin-bottom: 12px; line-height: 1.4; }
+  .label-panel p { font-size: 13px; line-height: 1.8; color: #6b5b4d; }
+  .label-panel .legend { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #b0a596; }
+  .label-panel .legend > div { font-size: 12px; color: #8a7d6e; margin: 4px 0; display: flex; align-items: center; gap: 6px; }
+  .label-panel .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* phone frame */
+  .phone {
+    width: 390px;
+    height: 800px;
+    background: #fff;
+    border-radius: 44px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25), 0 0 0 12px #1a1a1a, 0 0 0 14px #2a2a2a;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 28px;
+    background: #1a1a1a;
+    border-radius: 0 0 18px 18px;
+    z-index: 10;
+  }
+  .status-bar {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: #1a1a1a;
+  }
+  .status-bar .icons { display: flex; gap: 3px; align-items: center; }
+  .status-bar .bar { width: 3px; background: #1a1a1a; border-radius: 1px; }
+  .status-bar .b1 { height: 4px; }
+  .status-bar .b2 { height: 7px; }
+  .status-bar .b3 { height: 10px; }
+  .status-bar .batt {
+    margin-left: 6px; width: 22px; height: 11px;
+    border: 1px solid #1a1a1a; border-radius: 2px;
+    position: relative; padding: 1px;
+  }
+  .status-bar .batt::after {
+    content: ''; position: absolute; right: -3px; top: 3px;
+    width: 2px; height: 5px; background: #1a1a1a; border-radius: 0 1px 1px 0;
+  }
+  .status-bar .batt > i { display: block; width: 70%; height: 100%; background: #1a1a1a; border-radius: 1px; }
+
+  /* pages */
+  .pages { flex: 1; position: relative; overflow: hidden; background: #f5f1eb; }
+  .page { position: absolute; inset: 0; overflow-y: auto; display: none; }
+  .page.active { display: block; }
+  .page::-webkit-scrollbar { display: none; }
+
+  /* ===== HOME ===== */
+  .home-hero {
+    background: linear-gradient(135deg, #f5e9d8 0%, #e8d4b8 100%);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .home-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 14px rgba(120,80,40,0.2);
+    flex-shrink: 0;
+  }
+  .home-info .nickname { font-size: 19px; font-weight: 700; color: #2c2825; }
+  .home-info .slogan { font-size: 12px; color: #6b5b4d; margin-top: 4px; line-height: 1.5; }
+  .home-article {
+    background: #fff;
+    margin: 10px;
+    border-radius: 14px;
+    padding: 18px;
+    overflow: hidden;
+  }
+  .article-meta { font-size: 11px; color: #b0a596; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .home-article h2 { font-size: 17px; color: #2c2825; margin-bottom: 12px; font-weight: 700; }
+  .home-article p {
+    font-size: 13px; line-height: 1.85; color: #4a423d;
+    margin-bottom: 12px; text-align: justify;
+  }
+  .home-article img { width: 100%; border-radius: 8px; margin: 10px 0; display: block; }
+  .tag-row { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 10px;
+    background: #f5e9d8; color: #a67c52;
+    border-radius: 10px;
+  }
+  .contact-card {
+    margin: 10px;
+    background: linear-gradient(135deg, #2c2825 0%, #4a3f35 100%);
+    color: #f5e9d8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .contact-card .ct-title { font-size: 13px; opacity: 0.8; }
+  .contact-card .ct-sub { font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .contact-card .ct-btn {
+    background: #f5e9d8; color: #2c2825;
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+
+  /* ===== SAMPLES ===== */
+  .samples-wrap { display: flex; height: 100%; }
+  .samples-side {
+    width: 90px;
+    background: #ede5d8;
+    flex-shrink: 0;
+    overflow-y: auto;
+  }
+  .samples-side::-webkit-scrollbar { display: none; }
+  .cat-item {
+    padding: 16px 8px;
+    font-size: 13px;
+    color: #6b5b4d;
+    text-align: center;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all .2s;
+    position: relative;
+  }
+  .cat-item:hover { background: #f5ede0; }
+  .cat-item.active {
+    background: #fff;
+    color: #2c2825;
+    font-weight: 600;
+    border-left-color: #a67c52;
+  }
+  .samples-main {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #fff;
+  }
+  .samples-main::-webkit-scrollbar { display: none; }
+  .samples-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sample-thumb {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    object-fit: cover;
+    cursor: pointer;
+    background: #f0e8db;
+    transition: transform .15s;
+    display: block;
+  }
+  .sample-thumb:active { transform: scale(0.97); }
+
+  /* ===== SCHEDULE ===== */
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: #fff;
+  }
+  .cal-title { font-size: 17px; font-weight: 700; color: #2c2825; }
+  .cal-nav {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: #6b5b4d; font-size: 20px;
+    border-radius: 50%;
+    user-select: none;
+  }
+  .cal-nav:hover { background: #f5ede0; }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #fff;
+    padding: 0 12px 6px;
+  }
+  .cal-weekdays div { text-align: center; font-size: 11px; color: #b0a596; padding: 4px 0; }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #fff;
+    padding: 0 12px 16px;
+    gap: 2px;
+  }
+  .cal-day {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #4a423d;
+    cursor: pointer;
+    border-radius: 50%;
+    position: relative;
+    margin: 2px;
+  }
+  .cal-day.other { color: #d4c5b0; cursor: default; }
+  .cal-day.past { color: #d4c5b0; text-decoration: line-through; cursor: default; }
+  .cal-day.available::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #a67c52;
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .cal-day.today {
+    border: 1px solid #a67c52;
+    color: #a67c52;
+    font-weight: 600;
+  }
+  .cal-day.selected {
+    background: #2c2825 !important;
+    color: #fff !important;
+    border-color: #2c2825 !important;
+  }
+  .cal-day.selected.available::after { background: #fff; }
+  .schedule-detail {
+    margin: 10px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 140px;
+  }
+  .detail-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #ede5d8;
+  }
+  .detail-date { font-size: 17px; font-weight: 700; color: #2c2825; }
+  .detail-weekday { font-size: 12px; color: #b0a596; }
+  .detail-section { margin-bottom: 14px; }
+  .detail-label { font-size: 12px; color: #8a8278; margin-bottom: 6px; }
+  .detail-value { font-size: 14px; color: #2c2825; font-weight: 500; }
+  .time-slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .time-slot {
+    padding: 6px 14px;
+    background: #f5e9d8;
+    color: #a67c52;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .empty-tip { text-align: center; padding: 24px 20px; color: #b0a596; font-size: 13px; }
+  .detail-placeholder { text-align: center; padding: 30px 20px; color: #b0a596; font-size: 13px; }
+
+  /* ===== TAB BAR ===== */
+  .tab-bar {
+    height: 64px;
+    background: #fff;
+    border-top: 1px solid #ede5d8;
+    display: flex;
+    flex-shrink: 0;
+    padding-bottom: 6px;
+  }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #b0a596;
+    cursor: pointer;
+    font-size: 10px;
+    user-select: none;
+    transition: color .2s;
+  }
+  .tab svg { width: 22px; height: 22px; fill: currentColor; }
+  .tab.active { color: #2c2825; }
+  .tab.active svg { fill: #a67c52; }
+
+  /* preview overlay */
+  .preview-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .preview-mask.show { display: flex; }
+  .preview-mask img {
+    max-width: 92%;
+    max-height: 75%;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .preview-close {
+    position: absolute;
+    top: 60px; right: 20px;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+  }
+  .preview-hint { color: rgba(255,255,255,0.7); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="label-panel">
+    <h1>陪拍作品展示小程序</h1>
+    <p>原型图 · v1.0<br><br>
+      左侧为小程序前端原型，包含 <strong>首页 / 样片 / 日程</strong> 三大页面，模拟访客（甲方）视角。</p>
+    <div class="legend">
+      <div><span class="dot" style="background:#a67c52;"></span> 可约日期</div>
+      <div><span class="dot" style="background:#d4c5b0;"></span> 不可约/已过</div>
+      <div><span class="dot" style="background:#2c2825;"></span> 当前选中</div>
+    </div>
+    <p style="margin-top:14px;">可体验交互：底部 Tab 切换、样片分类切换、样片点击大图预览、日程日期选择。</p>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="icons">
+        <span class="bar b1"></span>
+        <span class="bar b2"></span>
+        <span class="bar b3"></span>
+        <span class="batt"><i></i></span>
+      </span>
+    </div>
+
+    <div class="pages">
+      <!-- ===== HOME PAGE ===== -->
+      <div class="page active" id="page-home">
+        <div class="home-hero">
+          <img class="home-avatar" id="avatarImg" src="" alt="avatar">
+          <div class="home-info">
+            <div class="nickname">三水 Trifluis</div>
+            <div class="slogan">记录每一个温柔瞬间 · 北京素人约拍</div>
+          </div>
+        </div>
+
+        <div class="home-article">
+          <div class="article-meta">2026.08.10 · 关于约拍</div>
+          <h2>嗨，很高兴遇见你。</h2>
+          <p>我是三水，一名独立摄影师，喜欢用相机记录生活里那些温柔的、不期而遇的瞬间。无论是清新日系、复古胶片，还是新中式的素雅，希望我们能在合适的季节相遇，一起拍下属于你的故事。</p>
+          <div class="tag-row">
+            <span class="tag">复古风</span>
+            <span class="tag">日系</span>
+            <span class="tag">新中式</span>
+          </div>
+          <img id="articleImg1" src="" alt="">
+          <p>约拍流程很简单：在「样片」里挑出你喜欢的风格，再到「日程」里看看有没有合适的时间。看到喜欢的日子，直接通过下方联系方式告诉我，我们一起敲定细节。</p>
+          <img id="articleImg2" src="" alt="">
+          <p>每一组作品都会在拍摄后 7-10 个工作日内完成精修交付，电子版与底片均可获得。期待与你的相遇。</p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div class="ct-title">想要约拍？</div>
+            <div class="ct-sub">添加微信沟通详情</div>
+          </div>
+          <div class="ct-btn">联系我</div>
+        </div>
+      </div>
+
+      <!-- ===== SAMPLES PAGE ===== -->
+      <div class="page" id="page-samples">
+        <div class="samples-wrap">
+          <div class="samples-side" id="catList">
+            <div class="cat-item active" data-cat="vintage">复古风</div>
+            <div class="cat-item" data-cat="japanese">日系</div>
+            <div class="cat-item" data-cat="film">胶片</div>
+            <div class="cat-item" data-cat="chinese">新中式</div>
+            <div class="cat-item" data-cat="street">街拍</div>
+          </div>
+          <div class="samples-main">
+            <div class="samples-grid" id="samplesGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SCHEDULE PAGE ===== -->
+      <div class="page" id="page-schedule">
+        <div class="cal-header">
+          <div class="cal-nav" onclick="changeMonth(-1)">‹</div>
+          <div class="cal-title" id="calTitle">2026年8月</div>
+          <div class="cal-nav" onclick="changeMonth(1)">›</div>
+        </div>
+        <div class="cal-weekdays">
+          <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="schedule-detail" id="scheduleDetail">
+          <div class="detail-placeholder">点击上方日期查看可约时段</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab active" data-tab="home" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v10h-4v-6h-4v6H6V11H3z"/></svg>
+        <span>首页</span>
+      </div>
+      <div class="tab" data-tab="samples" onclick="switchTab('samples')">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm2 2v3h12V7H6zm0 5v5h5v-5H6zm7 0v5h5v-5h-5z"/></svg>
+        <span>样片</span>
+      </div>
+      <div class="tab" data-tab="schedule" onclick="switchTab('schedule')">
+        <svg viewBox="0 0 24 24"><path d="M7 2v3H4v17h16V5h-3V2h-2v3H9V2H7zm12 7v10H6V9h13zM8 12v2h8v-2H8zm0 4v2h5v-2H8z"/></svg>
+        <span>日程</span>
+      </div>
+    </div>
+
+    <div class="preview-mask" id="previewMask" onclick="closePreview(event)">
+      <span class="preview-close">×</span>
+      <img id="previewImg" src="" alt="">
+      <div class="preview-hint">点击空白处关闭 · 左右滑动浏览同分类样片</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========== 图片资源（按 SDXL 风格生成） ========== */
+const IMG_BASE = "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=";
+const IMAGES = {
+  avatar:   IMG_BASE + "young%20Asian%20female%20photographer%20headshot%20portrait%2C%20soft%20natural%20lighting%2C%20warm%20minimalist%20background%2C%20holding%20camera%2C%20friendly%20professional%20smile&image_size=square_hd",
+  article1: IMG_BASE + "photography%20flat%20lay%2C%20vintage%20camera%2C%20film%20rolls%2C%20dried%20flowers%2C%20notebook%2C%20soft%20natural%20light%2C%20warm%20aesthetic%20mood&image_size=landscape_4_3",
+  article2: IMG_BASE + "photography%20studio%20scene%20with%20soft%20lighting%20setup%2C%20minimalist%20interior%2C%20warm%20cream%20tones%2C%20artistic%20atmosphere%2C%20plants&image_size=landscape_4_3",
+  vintage1:   IMG_BASE + "vintage%20retro%20film%20portrait%20photography%2C%20young%20woman%20in%2090s%20fashion%2C%20warm%20sepia%20tones%2C%20soft%20film%20grain%2C%20golden%20hour%2C%20artistic&image_size=portrait_4_3",
+  vintage2:   IMG_BASE + "retro%20film%20photograph%20portrait%2C%20young%20woman%20in%20vintage%20dress%2C%20warm%20muted%20tones%2C%20soft%20focus%2C%20nostalgic%20mood%2C%20artistic&image_size=portrait_4_3",
+  japanese1:  IMG_BASE + "japanese%20lifestyle%20portrait%20photography%2C%20young%20woman%20in%20soft%20pastel%20outfit%2C%20minimalist%20aesthetic%2C%20natural%20window%20light%2C%20film%20photography%20style&image_size=portrait_4_3",
+  japanese2:  IMG_BASE + "japanese%20soft%20portrait%20photography%2C%20young%20woman%20in%20light%20linen%20clothing%2C%20clean%20background%2C%20gentle%20natural%20light%2C%20serene%20mood&image_size=portrait_4_3",
+  film1:      IMG_BASE + "analog%2035mm%20film%20portrait%2C%20young%20woman%2C%20muted%20earthy%20colors%2C%20candid%20moment%2C%20urban%20setting%2C%20artistic%20mood&image_size=portrait_4_3",
+  film2:      IMG_BASE + "film%20photography%20portrait%2C%20young%20woman%20outdoor%2C%20grainy%20texture%2C%20warm%20faded%20tones%2C%20cinematic%20atmosphere&image_size=portrait_4_3",
+  chinese1:   IMG_BASE + "new%20chinese%20style%20fashion%20portrait%2C%20young%20woman%20in%20modern%20qipao%2C%20elegant%20setting%2C%20soft%20warm%20lighting%2C%20fine%20art%20photography&image_size=portrait_4_3",
+  chinese2:   IMG_BASE + "contemporary%20chinese%20style%20portrait%2C%20young%20woman%20with%20traditional%20elements%2C%20bamboo%20background%2C%20soft%20light%2C%20artistic%20mood&image_size=portrait_4_3",
+  street1:    IMG_BASE + "street%20photography%20portrait%2C%20young%20woman%2C%20urban%20city%20background%2C%20candid%20expression%2C%20natural%20daylight%2C%20warm%20monochrome%20tones&image_size=portrait_4_3",
+  street2:    IMG_BASE + "street%20style%20portrait%2C%20young%20woman%20walking%2C%20urban%20alley%2C%20candid%20moment%2C%20soft%20daylight%2C%20artistic%20photography&image_size=portrait_4_3",
+};
+
+/* 各分类对应的样片（不同子集，体现切换效果） */
+const samplesByCat = {
+  vintage:  ['vintage1', 'vintage2', 'film1', 'chinese1', 'street1', 'japanese1'],
+  japanese: ['japanese1', 'japanese2', 'vintage2', 'film1', 'chinese2', 'street2'],
+  film:     ['film1', 'film2', 'vintage1', 'vintage2', 'street1', 'japanese2'],
+  chinese:  ['chinese1', 'chinese2', 'vintage2', 'japanese1', 'film1', 'street2'],
+  street:   ['street1', 'street2', 'film2', 'vintage1', 'japanese1', 'chinese2'],
+};
+
+/* ========== 初始化首页图片 ========== */
+document.getElementById('avatarImg').src = IMAGES.avatar;
+document.getElementById('articleImg1').src = IMAGES.article1;
+document.getElementById('articleImg2').src = IMAGES.article2;
+
+/* ========== Tab 切换 ========== */
+function switchTab(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelector(`.tab[data-tab="${name}"]`).classList.add('active');
+}
+
+/* ========== 样片渲染 ========== */
+function renderSamples(cat) {
+  const grid = document.getElementById('samplesGrid');
+  grid.innerHTML = '';
+  (samplesByCat[cat] || []).forEach(key => {
+    const img = document.createElement('img');
+    img.className = 'sample-thumb';
+    img.src = IMAGES[key];
+    img.alt = key;
+    img.onclick = () => openPreview(IMAGES[key]);
+    grid.appendChild(img);
+  });
+}
+document.querySelectorAll('.cat-item').forEach(item => {
+  item.onclick = () => {
+    document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    renderSamples(item.dataset.cat);
+  };
+});
+
+/* ========== 图片预览 ========== */
+function openPreview(url) {
+  document.getElementById('previewImg').src = url;
+  document.getElementById('previewMask').classList.add('show');
+}
+function closePreview(e) {
+  if (e.target.classList.contains('preview-mask') || e.target.classList.contains('preview-close')) {
+    document.getElementById('previewMask').classList.remove('show');
+  }
+}
+
+/* ========== 日历 ========== */
+let calYear = 2026, calMonth = 7; // 2026年8月
+const today = new Date(2026, 7, 18);
+
+/* 可约日程数据（key: "年-月-日"） */
+const scheduleData = {
+  '2026-8-20': { city: '北京', slots: ['09:00-12:00', '14:00-17:00'] },
+  '2026-8-23': { city: '上海', slots: ['14:00-17:00', '18:00-21:00'] },
+  '2026-8-27': { city: '北京', slots: ['09:00-12:00'] },
+  '2026-8-30': { city: '杭州', slots: ['14:00-17:00'] },
+  '2026-9-3':  { city: '北京', slots: ['09:00-12:00', '14:00-17:00'] },
+  '2026-9-6':  { city: '成都', slots: ['14:00-17:00', '18:00-21:00'] },
+  '2026-9-10': { city: '上海', slots: ['09:00-12:00'] },
+};
+
+function isSameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  document.getElementById('calTitle').textContent = `${calYear}年${calMonth + 1}月`;
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  const lastDay = new Date(calYear, calMonth + 1, 0);
+  const startWeekday = firstDay.getDay();
+  const daysInMonth = lastDay.getDate();
+
+  // 上月尾巴
+  const prevLastDay = new Date(calYear, calMonth, 0).getDate();
+  for (let i = startWeekday - 1; i >= 0; i--) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other';
+    d.textContent = prevLastDay - i;
+    grid.appendChild(d);
+  }
+
+  // 当月
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day';
+    const dateStr = `${calYear}-${calMonth + 1}-${day}`;
+    const dateObj = new Date(calYear, calMonth, day);
+
+    if (scheduleData[dateStr]) d.classList.add('available');
+    if (dateObj < today && !isSameDay(dateObj, today)) d.classList.add('past');
+    if (isSameDay(dateObj, today)) d.classList.add('today');
+
+    d.textContent = day;
+    if (!d.classList.contains('past') && !d.classList.contains('other')) {
+      d.onclick = () => selectDay(dateStr, d);
+    }
+    grid.appendChild(d);
+  }
+
+  // 下月开头
+  const totalCells = startWeekday + daysInMonth;
+  const remaining = (7 - (totalCells % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other';
+    d.textContent = i;
+    grid.appendChild(d);
+  }
+}
+
+const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+function selectDay(dateStr, el) {
+  document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+
+  const detail = document.getElementById('scheduleDetail');
+  const data = scheduleData[dateStr];
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dateObj = new Date(y, m - 1, d);
+  const head = `
+    <div class="detail-head">
+      <div class="detail-date">${m}月${d}日</div>
+      <div class="detail-weekday">星期${weekdays[dateObj.getDay()]}</div>
+    </div>`;
+
+  if (data) {
+    detail.innerHTML = head + `
+      <div class="detail-section">
+        <div class="detail-label">所在城市</div>
+        <div class="detail-value">${data.city}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">可约时段</div>
+        <div class="time-slots">
+          ${data.slots.map(s => `<span class="time-slot">${s}</span>`).join('')}
+        </div>
+      </div>`;
+  } else {
+    detail.innerHTML = head + `<div class="empty-tip">今日暂无可约时段</div>`;
+  }
+}
+
+function changeMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+  document.getElementById('scheduleDetail').innerHTML = '<div class="detail-placeholder">点击上方日期查看可约时段</div>';
+}
+
+/* ========== 初始化 ========== */
+renderCalendar();
+renderSamples('vintage');
+</script>
+
+</body>
+</html>

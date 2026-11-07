@@ -1,0 +1,10 @@
+<view class="wc" bindtap="onTap">
+  <view class="wc-cover" style="height: {{work.coverHeight}}px">
+    <image class="wc-img" src="{{work.coverFileId}}" mode="aspectFill" lazy-load></image>
+    <view wx:if="{{work.count > 1}}" class="wc-count">{{work.count}} 张</view>
+  </view>
+  <view class="wc-body">
+    <view class="wc-title">{{work.title}}</view>
+    <view class="wc-meta">{{work.dateText}}</view>
+  </view>
+</view>

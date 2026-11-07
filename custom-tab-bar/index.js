@@ -1,57 +1,29 @@
-const app = getApp();
-
+// 自定义 Tabbar：首页 / 样片 / 日程
 Component({
   data: {
-    value: '', // 初始值设置为空，避免第一次加载时闪烁
-    unreadNum: 0, // 未读消息数量
+    selected: 0,
     list: [
-      {
-        icon: 'home',
-        value: 'index',
-        label: '首页',
-      },
-      {
-        icon: 'chat',
-        value: 'notice',
-        label: '消息',
-      },
-      {
-        icon: 'user',
-        value: 'my',
-        label: '我的',
-      },
+      { pagePath: '/pages/home/index', text: '首页', iconKey: 'home' },
+      { pagePath: '/pages/samples/index', text: '样片', iconKey: 'samples' },
+      { pagePath: '/pages/schedule/index', text: '日程', iconKey: 'schedule' },
     ],
   },
   lifetimes: {
     ready() {
       const pages = getCurrentPages();
       const curPage = pages[pages.length - 1];
-      if (curPage) {
-        const nameRe = /pages\/(\w+)\/index/.exec(curPage.route);
-        if (nameRe === null) return;
-        if (nameRe[1] && nameRe) {
-          this.setData({
-            value: nameRe[1],
-          });
-        }
-      }
-
-      // 同步全局未读消息数量
-      this.setUnreadNum(app.globalData.unreadNum);
-      app.eventBus.on('unread-num-change', (unreadNum) => {
-        this.setUnreadNum(unreadNum);
-      });
+      if (!curPage) return;
+      const route = curPage.route;
+      const idx = this.data.list.findIndex((t) => t.pagePath === `/${route}`);
+      if (idx >= 0) this.setData({ selected: idx });
     },
   },
   methods: {
-    handleChange(e) {
-      const { value } = e.detail;
-      wx.switchTab({ url: `/pages/${value}/index` });
-    },
-
-    /** 设置未读消息数量 */
-    setUnreadNum(unreadNum) {
-      this.setData({ unreadNum });
+    onTabTap(e) {
+      const { index } = e.currentTarget.dataset;
+      const item = this.data.list[index];
+      if (this.data.selected === index) return;
+      wx.switchTab({ url: item.pagePath });
     },
   },
 });

@@ -1,21 +1,18 @@
 // app.js
-import config from './config';
-import Mock from './mock/index';
-import createBus from './utils/eventBus';
-import { connectSocket, fetchUnreadNum } from './mock/chat';
-
-if (config.isMock) {
-  Mock();
-}
+import config from '~/config';
 
 App({
   onLaunch() {
+    // 初始化云开发
+    if (config.cloudEnvId && wx.cloud) {
+      wx.cloud.init({
+        env: config.cloudEnvId,
+        traceUser: true,
+      });
+    }
+
+    // 检查小程序更新
     const updateManager = wx.getUpdateManager();
-
-    updateManager.onCheckForUpdate((res) => {
-      // console.log(res.hasUpdate)
-    });
-
     updateManager.onUpdateReady(() => {
       wx.showModal({
         title: '更新提示',
@@ -27,40 +24,11 @@ App({
         },
       });
     });
-
-    this.getUnreadNum();
-    this.connect();
   },
   globalData: {
-    userInfo: null,
-    unreadNum: 0, // 未读消息数量
-    socket: null, // SocketTask 对象
-  },
-
-  /** 全局事件总线 */
-  eventBus: createBus(),
-
-  /** 初始化WebSocket */
-  connect() {
-    const socket = connectSocket();
-    socket.onMessage((data) => {
-      data = JSON.parse(data);
-      if (data.type === 'message' && !data.data.message.read) this.setUnreadNum(this.globalData.unreadNum + 1);
-    });
-    this.globalData.socket = socket;
-  },
-
-  /** 获取未读消息数量 */
-  getUnreadNum() {
-    fetchUnreadNum().then(({ data }) => {
-      this.globalData.unreadNum = data;
-      this.eventBus.emit('unread-num-change', data);
-    });
-  },
-
-  /** 设置未读消息数量 */
-  setUnreadNum(unreadNum) {
-    this.globalData.unreadNum = unreadNum;
-    this.eventBus.emit('unread-num-change', unreadNum);
+    // 全局共享的 profile 数据（首页拉取后缓存，供 tabbar 分享标题使用）
+    profile: null,
+    // 样片是否有变更（发布/删除后置 true，样片页 onShow 时据此刷新）
+    samplesDirty: false,
   },
 });

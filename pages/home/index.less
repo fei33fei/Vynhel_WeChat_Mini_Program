@@ -1,39 +1,124 @@
 @import '/variable.less';
 
-@home-tab-item-height: 96rpx;
+.page-home {
+  min-height: 100vh;
+  background: @color-bg;
+  padding-bottom: 40rpx;
+}
 
-.home-container {
-  height: calc(100vh - @tab-bar-height);
+// ===== Hero 卡片 =====
+.hero-card {
+  background: @color-hero-gradient;
+  padding: 36rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
 
-  .home-content {
-    height: calc(100% - @nav-bar-height);
+  .avatar {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 50%;
+    border: 6rpx solid #fff;
+    box-shadow: 0 8rpx 24rpx rgba(120, 80, 40, 0.18);
+    flex-shrink: 0;
+    background: #fff;
   }
-
-  .t-tabs {
-    --td-tab-item-tag-height: @home-tab-item-height;
-    --td-tab-font-size: @font-size-small;
-    width: 100%;
-    height: 100%;
-
-    &__content {
-      height: calc(100% - @home-tab-item-height);
-      overflow: auto;
-      background-color: @bg-color;
-    }
+  .hero-info {
+    flex: 1;
+    min-width: 0;
   }
-
-  .home-card-list {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24rpx 12rpx;
-    padding: 24rpx;
-    background-color: @bg-color;
+  .nickname {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: @color-text;
+    margin-bottom: 8rpx;
+  }
+  .slogan {
+    font-size: 24rpx;
+    color: @color-text-sub;
+    line-height: 1.5;
   }
 }
 
-.home-release {
-  position: fixed;
-  bottom: 208rpx;
-  right: 32rpx;
+// ===== 骨架占位 =====
+.skeleton-avatar,
+.skeleton-line,
+.sk-line {
+  background: linear-gradient(90deg, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.4) 75%);
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease infinite;
+  border-radius: 8rpx;
+}
+.skeleton-avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.skeleton-info { flex: 1; }
+.skeleton-line {
+  height: 28rpx;
+  margin-bottom: 14rpx;
+  &.w60 { width: 60%; }
+  &.w90 { width: 90%; }
+}
+
+.skeleton-card {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  .sk-line {
+    height: 28rpx;
+    background: linear-gradient(90deg, @color-divider 25%, @color-bg-soft 50%, @color-divider 75%);
+    background-size: 200% 100%;
+    margin-bottom: 18rpx;
+  }
+  .sk-line.w30 { width: 30%; }
+  .sk-line.w80 { width: 80%; }
+  .sk-line.w100 { width: 100%; }
+}
+
+@keyframes sk-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ===== 文案流 =====
+.article-stream {
+  padding-top: 12rpx;
+}
+
+// ===== 联系约拍 CTA =====
+.contact-card {
+  margin: 20rpx 24rpx;
+  background: @color-cta-gradient;
+  color: @color-bg-soft;
+  border-radius: 24rpx;
+  padding: 32rpx 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .contact-title {
+    font-size: 24rpx;
+    opacity: 0.75;
+  }
+  .contact-sub {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-top: 8rpx;
+  }
+  .contact-btn {
+    background: @color-bg-soft;
+    color: @color-text;
+    padding: 16rpx 32rpx;
+    border-radius: 32rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+  }
+}
+
+.footer-pad {
+  height: 40rpx;
 }
