@@ -11,6 +11,9 @@ portfolio/images/
 miniprogram_npm/
 project.private.config.json
 
+# 个人素材（未接入代码，不入库）
+WeChatProjects/头像.jpg
+
 # 系统文件
 .DS_Store
 Thumbs.db
