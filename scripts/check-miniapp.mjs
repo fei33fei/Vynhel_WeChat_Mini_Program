@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const MINI_ROOT = path.join(ROOT, 'WeChatProjects', 'Trifluis');
+const MINI_ROOT = path.join(ROOT, 'WeChatProjects', 'Vynhel');
 const SKIP_DIRS = ['node_modules', 'miniprogram_npm', 'miniprogram', '.git'];
 
 const errors = [];

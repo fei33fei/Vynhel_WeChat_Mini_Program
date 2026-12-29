@@ -31,7 +31,7 @@ export function getMockProfile() {
   return Promise.resolve({
     _id: 'mock-profile-1',
     avatarFileId: AVATAR,
-    nickname: '三水 Trifluis',
+    nickname: '云禾 Vynhel',
     slogan: '用胶片记录每一个温柔瞬间 · 全国约拍',
     updatedAt: new Date(),
   });
@@ -44,7 +44,7 @@ export function getMockArticles() {
       _id: 'mock-article-1',
       title: '嗨，很高兴遇见你。',
       meta: '2026.08.10 · 关于约拍',
-      content: '<p>我是三水，一名独立摄影师，喜欢用胶片记录生活里那些温柔的、不期而遇的瞬间。无论是清新日系、复古胶片，还是新中式的素雅，希望我们能在合适的季节相遇，一起拍下属于你的故事。</p>',
+      content: '<p>我是云禾，一名独立摄影师，喜欢用胶片记录生活里那些温柔的、不期而遇的瞬间。无论是清新日系、复古胶片，还是新中式的素雅，希望我们能在合适的季节相遇，一起拍下属于你的故事。</p>',
       tags: ['复古风', '日系', '新中式'],
       imageFileIds: [imageUrl(1015, 800, 500), imageUrl(1043, 800, 500)],
       order: 1,

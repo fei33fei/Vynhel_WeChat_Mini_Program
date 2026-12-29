@@ -2,7 +2,7 @@
  * 全局配置
  *
  * cloudEnvId: 微信云开发环境 ID
- *   - 在微信开发者工具 → 云开发 控制台中查看，形如 "trifluis-0gxxxxxx"
+ *   - 在微信开发者工具 → 云开发 控制台中查看，形如 "vynhel-0gxxxxxx"
  *   - 未填写时，api/*.js 自动回退到 mock 数据，便于无云环境开发
  *
  * useMock: 是否强制使用 mock 数据

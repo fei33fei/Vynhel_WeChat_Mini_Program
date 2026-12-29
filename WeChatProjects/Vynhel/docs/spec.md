@@ -6,8 +6,8 @@
 | 文档版本 | v1.1 |
 | 创建日期 | 2026-08-18 |
 | 最后评审 | 2026-08-25 |
-| 对应 PRD | [docs/prd.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/prd.md) |
-| 对应 UI | [docs/ui_design.html](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/ui_design.html) |
+| 对应 PRD | [docs/prd.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/prd.md) |
+| 对应 UI | [docs/ui_design.html](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/ui_design.html) |
 | 文档状态 | 已评审，待审批 |
 
 ---
@@ -40,7 +40,7 @@
 ### 3.1 模块树
 
 ```text
-Trifluis/
+Vynhel/
 ├── app.js                       // 云开发初始化
 ├── app.json                     // pages + tabBar 配置
 ├── app.less                     // 全局样式 + 全局变量
@@ -151,7 +151,7 @@ Trifluis/
 
 ### 4.5 `sample_works`（作品组 · 瀑布流主数据源）
 
-> 2026-11-04 新增。样片页改为「一组照片 = 一个作品」的双列瀑布流，本集合是唯一数据源；`samples` / `sample_categories` 为旧方案保留，迁移完可废弃。详见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Trifluis/docs/sample-waterfall.md)。
+> 2026-11-04 新增。样片页改为「一组照片 = 一个作品」的双列瀑布流，本集合是唯一数据源；`samples` / `sample_categories` 为旧方案保留，迁移完可废弃。详见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Vynhel/docs/sample-waterfall.md)。
 
 | 字段 | 类型 | 约束 | 说明 |
 | --- | --- | --- | --- |
@@ -234,7 +234,7 @@ Trifluis/
 
 ### 6.2 样片页（`pages/samples/index`）— 对应 PRD §2.1.2 / §3.2
 
-> 2026-11-04 改版：取消分类栏，改为**整屏双列瀑布流 + 左上角发布占位格**。完整设计与运维说明见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Trifluis/docs/sample-waterfall.md)。
+> 2026-11-04 改版：取消分类栏，改为**整屏双列瀑布流 + 左上角发布占位格**。完整设计与运维说明见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Vynhel/docs/sample-waterfall.md)。
 
 **布局**：整屏双列瀑布流
 - 两列等宽，列间距 12rpx，页面左右内边距 12rpx。
@@ -320,7 +320,7 @@ Trifluis/
 
 ### 7.5 视觉规范（Design Tokens）
 
-> 源自 [docs/ui_design.html](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/ui_design.html)，已同步至 `variable.less`；新增样式须复用以下变量，**禁止散落 hex**。
+> 源自 [docs/ui_design.html](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/ui_design.html)，已同步至 `variable.less`；新增样式须复用以下变量，**禁止散落 hex**。
 
 **色板**
 

@@ -6,13 +6,13 @@
 | 文档版本 | v1.1 |
 | 创建日期 | 2026-08-18 |
 | 最后评审 | 2026-08-25 |
-| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/spec.md) |
-| 对应任务 | [docs/tasks.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/tasks.md) T01、T06-T14、T45-T50 |
-| 对应验收 | [docs/checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/checklist.md) §五 / §八 / §一-§四 / §六 / §七 |
+| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/spec.md) |
+| 对应任务 | [docs/tasks.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/tasks.md) T01、T06-T14、T45-T50 |
+| 对应验收 | [docs/checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/checklist.md) §五 / §八 / §一-§四 / §六 / §七 |
 | 适用人群 | 项目管理员（摄影师本人）+ 开发者 |
 
-> 本指南覆盖**代码无法自动完成**的部分：开通云开发环境、创建集合与权限、CMS 建模、录入真实数据，以及按 [checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/checklist.md) 逐项验收。
-> 代码层任务已全部完成（T02-T05、T15-T44），[config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/config/index.js) 默认 `useMock: true`，**小程序无需云环境即可在开发者工具直接预览全部 UI 与交互**。
+> 本指南覆盖**代码无法自动完成**的部分：开通云开发环境、创建集合与权限、CMS 建模、录入真实数据，以及按 [checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/checklist.md) 逐项验收。
+> 代码层任务已全部完成（T02-T05、T15-T44），[config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/config/index.js) 默认 `useMock: true`，**小程序无需云环境即可在开发者工具直接预览全部 UI 与交互**。
 > 本指南每一阶段均标注对应的 checklist 验收项，便于边操作边打勾。
 
 ---
@@ -36,21 +36,21 @@
 
 ### 1.1 开通云开发环境
 
-1. 打开**微信开发者工具**，导入本项目（appid：`wx816a319e6f06f17b`，见 [project.config.json](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/project.config.json)）。
+1. 打开**微信开发者工具**，导入本项目（appid：`wx816a319e6f06f17b`，见 [project.config.json](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/project.config.json)）。
 2. 工具栏点击**「云开发」**图标（或菜单「项目 → 云开发」）。
 3. 首次使用弹出开通向导：
-   - **环境名称**：建议 `trifluis-prod`（生产）或 `trifluis-dev`（开发）。
+   - **环境名称**：建议 `vynhel-prod`（生产）或 `vynhel-dev`（开发）。
    - **计费方式**：个人开发者建议先选「按量付费」，每月有免费额度，足以支撑个人作品展示的访问量。
-   - 创建完成后，控制台首页会显示**环境 ID**，形如 `trifluis-prod-0gxxxxxxxxxxxx`。
+   - 创建完成后，控制台首页会显示**环境 ID**，形如 `vynhel-prod-0gxxxxxxxxxxxx`。
 4. **复制环境 ID**（不要复制环境名称，必须是 ID 字符串）。
 
 ### 1.2 写入环境 ID 并关闭 mock
 
-打开 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/config/index.js)，把环境 ID 填入 `cloudEnvId`，并把 `useMock` 改为 `false`：
+打开 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/config/index.js)，把环境 ID 填入 `cloudEnvId`，并把 `useMock` 改为 `false`：
 
 ```js
 const config = {
-  cloudEnvId: 'trifluis-prod-0gxxxxxxxxxxxx', // ← 替换为你的真实环境 ID
+  cloudEnvId: 'vynhel-prod-0gxxxxxxxxxxxx', // ← 替换为你的真实环境 ID
   useMock: false, // 接入云开发后改为 false
   baseUrl: '', // 兜底 HTTP 基址（仅 api/request.js 外部接口场景使用，当前业务走云开发/mock）
 };
@@ -85,7 +85,7 @@ const config = {
 | `samples` | 作品样片 | 多条 | 作品样片 |
 | `schedule` | 日程安排 | 多条 | 日程安排 |
 
-> ⚠️ 集合名必须**全小写、下划线分隔**，与 [api/home.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/home.js) / [api/samples.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/samples.js) / [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/schedule.js) 中的调用名严格一致，否则查不到数据。
+> ⚠️ 集合名必须**全小写、下划线分隔**，与 [api/home.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/home.js) / [api/samples.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/samples.js) / [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/schedule.js) 中的调用名严格一致，否则查不到数据。
 
 ### 2.2 配置集合权限（关键）
 
@@ -177,13 +177,13 @@ const config = {
 
 | 字段名 | 字段标识 | 类型 | 必填 | 备注 |
 | --- | --- | --- | --- | --- |
-| 日期 | `date` | 日期 | ✅ | 唯一；CMS 输出会被 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/schedule.js) 标准化为 `YYYY-MM-DD` |
+| 日期 | `date` | 日期 | ✅ | 唯一；CMS 输出会被 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/schedule.js) 标准化为 `YYYY-MM-DD` |
 | 城市 | `city` | 单行文本 | ✅ | |
 | 可约时段 | `slots` | 多行文本 / 数组 | ✅ | 见下方兼容说明 |
 | 是否可约 | `available` | 布尔 | | false 时前端置灰，默认 true |
 | 备注 | `note` | 单行文本 | | 如「外地档期」「当日已满」 |
 
-> **slots 字段兼容说明**：若 CMS 没有「数组」类型，可改用「多行文本」，每行一个时段。此时需在 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/schedule.js) 的数据映射处加一行兼容：
+> **slots 字段兼容说明**：若 CMS 没有「数组」类型，可改用「多行文本」，每行一个时段。此时需在 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/schedule.js) 的数据映射处加一行兼容：
 > ```js
 > slots: Array.isArray(item.slots) ? item.slots : String(item.slots).split(/\r?\n/).filter(Boolean),
 > ```
@@ -197,7 +197,7 @@ const config = {
 
 > 对应 checklist §五「图片字段多图上传」「categoryId 关联可选」、§一/§二/§三 各模块空状态验证、§六「代码中无硬编码业务内容」。
 > 对应任务 T14。
-> 以下文案、分类、日程样本取自 [mock/portfolio.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/mock/portfolio.js)，可直接复制到 CMS。
+> 以下文案、分类、日程样本取自 [mock/portfolio.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/mock/portfolio.js)，可直接复制到 CMS。
 
 ### 4.1 首页简介（1 条）
 
@@ -206,7 +206,7 @@ const config = {
 | 字段 | 值 |
 | --- | --- |
 | 头像 `avatarFileId` | 上传一张摄影师头像（建议方形、≥400×400）到 `avatar/` |
-| 昵称 `nickname` | `三水 Trifluis` |
+| 昵称 `nickname` | `云禾 Vynhel` |
 | 一句话简介 `slogan` | `用胶片记录每一个温柔瞬间 · 全国约拍` |
 
 ### 4.2 首页文案（2 条）
@@ -226,7 +226,7 @@ const config = {
 文案 1 正文 HTML：
 
 ```html
-<p>我是三水，一名独立摄影师，喜欢用胶片记录生活里那些温柔的、不期而遇的瞬间。无论是清新日系、复古胶片，还是新中式的素雅，希望我们能在合适的季节相遇，一起拍下属于你的故事。</p>
+<p>我是云禾，一名独立摄影师，喜欢用胶片记录生活里那些温柔的、不期而遇的瞬间。无论是清新日系、复古胶片，还是新中式的素雅，希望我们能在合适的季节相遇，一起拍下属于你的故事。</p>
 ```
 
 #### 文案 2
@@ -248,7 +248,7 @@ const config = {
 <p>每一组作品都会在拍摄后 7-10 个工作日内完成精修交付，电子版与底片均可获得。期待与你的相遇。</p>
 ```
 
-> 富文本仅支持受支持的 HTML 子集（`<p>` `<img>` `<h2>` `<strong>` `<br>` 等），不要插入 `<style>` `<script>`，否则 [components/portfolio-card](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/components/portfolio-card/index.wxml) 的 `<rich-text>` 会过滤掉。
+> 富文本仅支持受支持的 HTML 子集（`<p>` `<img>` `<h2>` `<strong>` `<br>` 等），不要插入 `<style>` `<script>`，否则 [components/portfolio-card](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/components/portfolio-card/index.wxml) 的 `<rich-text>` 会过滤掉。
 
 ### 4.3 样片分类（5 条）
 
@@ -273,7 +273,7 @@ const config = {
 5. **是否展示 `visible`**：true。
 
 > 上传后 CMS 会自动生成 `cloud://` 开头的 FileID，小程序端 `<image>` 组件可直接渲染。
-> 建议先用 5~6 张验证分页（[pages/samples/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/samples/index.js) 在单分类超过 50 张时触发 `onReachBottom` 分页，对应 checklist §二数据交互末项）。
+> 建议先用 5~6 张验证分页（[pages/samples/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/samples/index.js) 在单分类超过 50 张时触发 `onReachBottom` 分页，对应 checklist §二数据交互末项）。
 
 ### 4.5 日程安排（10 条，覆盖三态）
 
@@ -307,7 +307,7 @@ const config = {
 | 2026-08-22 | 北京 | `09:00-12:00` | true | （虽可约但已过期） |
 | 2026-08-24 | 上海 | （留空） | false | |
 
-> **「今天」态**由前端自动渲染（[calendar-month/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/components/calendar-month/index.js) 比较当前日期），无需录入；只要今天日期落在当前月，就会高亮描边。
+> **「今天」态**由前端自动渲染（[calendar-month/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/components/calendar-month/index.js) 比较当前日期），无需录入；只要今天日期落在当前月，就会高亮描边。
 > **「其他月」态**由月历矩阵自动渲染上下月灰色日期，无需录入。
 
 ✅ 验收勾选：checklist §五 数据相关项、§三 单元格状态六态、§一/§二/§三 空状态。
@@ -320,14 +320,14 @@ const config = {
 
 ### Q1 云开发环境 ID 是否已创建？
 
-- **答案**：是。已在阶段一开通并填入 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/config/index.js) `cloudEnvId`，`useMock` 改为 `false`。
+- **答案**：是。已在阶段一开通并填入 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/config/index.js) `cloudEnvId`，`useMock` 改为 `false`。
 - **操作**：见阶段一。
 
 ### Q2 「联系约拍」CTA 的联系方式如何提供？
 
 - **答案**：采用**复制微信号**方案（最简、无需客服会话配置）。
-- **现状**：[pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/home/index.js) 顶部 `WECHAT_ID` 常量已实现 `wx.setClipboardData` 复制 + toast 反馈。
-- **操作**：把 [pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/home/index.js#L3) 的 `WECHAT_ID = 'san_shui_photo'` 改为你的真实微信号。若日后要改为客服会话，替换为 `wx.openCustomerServiceChat`（需在 mp 后台开通客服）。
+- **现状**：[pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/home/index.js) 顶部 `WECHAT_ID` 常量已实现 `wx.setClipboardData` 复制 + toast 反馈。
+- **操作**：把 [pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/home/index.js#L3) 的 `WECHAT_ID = 'san_shui_photo'` 改为你的真实微信号。若日后要改为客服会话，替换为 `wx.openCustomerServiceChat`（需在 mp 后台开通客服）。
 
 ### Q3 首页文案富文本用 HTML 还是 Markdown？
 
@@ -336,18 +336,18 @@ const config = {
 
 ### Q4 样片缩略图是否需要后端裁剪？
 
-- **答案**：**管理员上传时同时上传缩略图字段**；缺省时前端用原图（[components/sample-grid](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/components/sample-grid) 优先取 `thumbFileId`，无则取 `imageFileId`）。
+- **答案**：**管理员上传时同时上传缩略图字段**；缺省时前端用原图（[components/sample-grid](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/components/sample-grid) 优先取 `thumbFileId`，无则取 `imageFileId`）。
 - **操作**：见阶段四 4.4。批量上传时可先只填原图，后续为高频访问分类补缩略图以省流量。
 
 ### Q5 是否展示过去日期的可约历史？
 
-- **答案**：**不展示为可约**。过期日期即使有数据也置灰不可点（[calendar-month/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/components/calendar-month/index.js) `isBeforeToday` 判断），符合 PRD §3.3。
+- **答案**：**不展示为可约**。过期日期即使有数据也置灰不可点（[calendar-month/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/components/calendar-month/index.js) `isBeforeToday` 判断），符合 PRD §3.3。
 - **操作**：无需额外处理，已由前端实现。阶段四 C 组已验证过期置灰。
 
 ### Q6 是否启用分享能力？
 
-- **答案**：**三页均启用**。已实现 `onShareAppMessage`，标题为「三水 Trifluis · ${slogan}」，path 回当前页。
-- **操作**：无需额外处理，见 [pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/home/index.js) / [pages/samples/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/samples/index.js) / [pages/schedule/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/pages/schedule/index.js)。
+- **答案**：**三页均启用**。已实现 `onShareAppMessage`，标题为「云禾 Vynhel · ${slogan}」，path 回当前页。
+- **操作**：无需额外处理，见 [pages/home/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/home/index.js) / [pages/samples/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/samples/index.js) / [pages/schedule/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/pages/schedule/index.js)。
 
 ✅ 验收勾选：checklist §八 全部 6 项。
 
@@ -355,7 +355,7 @@ const config = {
 
 ## 阶段六：运行时验收对照（按 checklist 逐条）
 
-> 以下按 [checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/checklist.md) 模块顺序，逐条给出**操作路径 → 预期结果**，便于在开发者工具/真机逐项打勾。
+> 以下按 [checklist.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/checklist.md) 模块顺序，逐条给出**操作路径 → 预期结果**，便于在开发者工具/真机逐项打勾。
 
 ### 6.1 首页模块（checklist §一）
 
@@ -363,7 +363,7 @@ const config = {
 
 | # | 操作 | 预期结果 |
 | --- | --- | --- |
-| 1 | 打开小程序，默认进首页 | 顶部 hero 卡片：圆形头像（64px）+ 昵称「三水 Trifluis」+ Slogan |
+| 1 | 打开小程序，默认进首页 | 顶部 hero 卡片：圆形头像（64px）+ 昵称「云禾 Vynhel」+ Slogan |
 | 2 | 滚动主体 | 单列纵向文章流，图文混排完整渲染 |
 | 3 | 查看富文本 | 标题、段落、图片、标签按 CMS 录入样式呈现 |
 | 4 | 滚动到底部 | 「联系约拍」CTA 卡片可见，文案「添加微信沟通详情」 |
@@ -467,8 +467,8 @@ const config = {
 
 | # | 验证 | 操作 |
 | --- | --- | --- |
-| 44 | 文案/分类/样片/日程均来自云数据库 | grep 业务代码无硬编码（代码侧已确保，[mock/portfolio.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/mock/portfolio.js) 仅为 mock） |
-| 45 | 色值全在 [variable.less](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/variable.less) | 代码侧已确保，无散落品牌 hex |
+| 44 | 文案/分类/样片/日程均来自云数据库 | grep 业务代码无硬编码（代码侧已确保，[mock/portfolio.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/mock/portfolio.js) 仅为 mock） |
+| 45 | 色值全在 [variable.less](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/variable.less) | 代码侧已确保，无散落品牌 hex |
 
 #### 免登录
 
@@ -507,16 +507,16 @@ const config = {
 | # | 验证 | 操作 |
 | --- | --- | --- |
 | 58 | 三页均配 `onShareAppMessage` | 右上角胶囊 → 转发 |
-| 59 | 分享标题为「三水 Trifluis · ${slogan}」 | 转发卡片预览 |
+| 59 | 分享标题为「云禾 Vynhel · ${slogan}」 | 转发卡片预览 |
 
 ### 6.6 项目清理核对（checklist §七）
 
 | # | 验证 | 操作 |
 | --- | --- | --- |
 | 60 | 无关页面目录已删除 | `pages/` 仅剩 home/samples/schedule |
-| 61 | `app.json` subpackages 无无关子包 | 见 [app.json](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/app.json) |
-| 62 | 编译模式已清理 | [project.config.json](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/project.config.json) `condition` 仅 home/samples/schedule |
-| 63 | 通用模块保留可用 | [api/request.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/request.js) / [utils/eventBus.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/utils/eventBus.js) / [utils/util.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/utils/util.js) / [behaviors/useToast.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/behaviors/useToast.js) 存在 |
+| 61 | `app.json` subpackages 无无关子包 | 见 [app.json](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/app.json) |
+| 62 | 编译模式已清理 | [project.config.json](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/project.config.json) `condition` 仅 home/samples/schedule |
+| 63 | 通用模块保留可用 | [api/request.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/request.js) / [utils/eventBus.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/utils/eventBus.js) / [utils/util.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/utils/util.js) / [behaviors/useToast.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/behaviors/useToast.js) 存在 |
 
 > 60-62 项代码侧已完成（本次评审清理了 mock 脚手架残留与编译模式）；63 项保留可用。
 
@@ -542,7 +542,7 @@ const config = {
 
 - 确认字段类型是「富文本」，输出格式 HTML。
 - 小程序 `<rich-text>` 仅支持受支持 HTML 子集，不支持 `<style>` / `<script>` / `<iframe>` 等。
-- 见 [components/portfolio-card/index.wxml](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/components/portfolio-card/index.wxml)。
+- 见 [components/portfolio-card/index.wxml](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/components/portfolio-card/index.wxml)。
 
 ### Q3 mock 模式下图片不显示？
 
@@ -551,11 +551,11 @@ const config = {
 
 ### Q4 如何切回 mock 模式？
 
-打开 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/config/index.js)：把 `cloudEnvId` 置空、`useMock` 改回 `true`，重新编译。
+打开 [config/index.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/config/index.js)：把 `cloudEnvId` 置空、`useMock` 改回 `true`，重新编译。
 
 ### Q5 日程 slots 用多行文本后小程序时段不分行？
 
-- 多行文本会在 CMS 存为带换行的字符串，需在 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/api/schedule.js) 数据映射处加兼容（见阶段三 3.2 slots 兼容说明）。
+- 多行文本会在 CMS 存为带换行的字符串，需在 [api/schedule.js](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/api/schedule.js) 数据映射处加兼容（见阶段三 3.2 slots 兼容说明）。
 
 ### Q6 录入后小程序没变化？
 

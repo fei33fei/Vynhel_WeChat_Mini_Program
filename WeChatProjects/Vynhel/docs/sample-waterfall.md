@@ -134,7 +134,7 @@ npm install
 - [ ] 真机验证：点卡片进详情页 → 点图片能全屏预览并左右滑动
 - [ ] 正式版验证：非管理员账号看不到发布入口
 
-详细验收项见 [docs/checklist.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Trifluis/docs/checklist.md) §二。
+详细验收项见 [docs/checklist.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Vynhel/docs/checklist.md) §二。
 
 ---
 

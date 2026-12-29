@@ -1,6 +1,6 @@
 # 三点水 · 个人陪拍作品展示小程序
 
-> 三点水 Trifluis · 个人陪拍作品集展示微信小程序
+> 三点水 Vynhel · 个人陪拍作品集展示微信小程序
 > 基于 [TDesign 小程序模板](https://github.com/TDesignOteam/tdesign-miniprogram-starter) 改造
 
 个人陪拍师的作品展示小程序：访客浏览瀑布流样片、点开查看整组作品；管理员在小程序内发布与删除作品，云端为唯一数据源，PC 端保留一份本地镜像用于备份与批量整理。
@@ -21,9 +21,9 @@
 ```
 .
 ├── WeChatProjects/            # 微信开发者工具打开的项目根
-│   ├── project.config.json    # miniprogramRoot 指向 ./Trifluis
+│   ├── project.config.json    # miniprogramRoot 指向 ./Vynhel
 │   ├── cloudfunctions/        # 云函数（getOpenId：取当前用户 openid）
-│   └── Trifluis/              # 小程序源码（app.json / pages / components / api / utils）
+│   └── Vynhel/              # 小程序源码（app.json / pages / components / api / utils）
 ├── scripts/                   # PC 端工具脚本
 │   ├── check-miniapp.mjs      # 结构自检：页面齐全 / 组件引用可解析 / 标签闭合
 │   ├── check-less.mjs         # less 预编译校验
@@ -47,11 +47,11 @@
 
 ## 本地运行
 
-1. 微信开发者工具 → 导入项目 → 选择 `WeChatProjects/` 目录（`miniprogramRoot` 已指向 `./Trifluis`）
+1. 微信开发者工具 → 导入项目 → 选择 `WeChatProjects/` 目录（`miniprogramRoot` 已指向 `./Vynhel`）
 2. 工具 → 构建 npm（`tdesign-miniprogram` 需先构建到 `miniprogram_npm/`）
 3. 编译预览
 
-云开发环境 ID 填在 `WeChatProjects/Trifluis/config/index.js` 的 `cloudEnvId`；未配置时 `api/*.js` 自动回退 mock 数据。
+云开发环境 ID 填在 `WeChatProjects/Vynhel/config/index.js` 的 `cloudEnvId`；未配置时 `api/*.js` 自动回退 mock 数据。
 
 ### PC 端工具
 

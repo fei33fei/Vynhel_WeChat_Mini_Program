@@ -29,7 +29,7 @@ Page({
   onShareAppMessage() {
     const p = this.data.profile || {};
     return {
-      title: `三水 Trifluis · ${p.slogan || '陪拍作品展示'}`,
+      title: `云禾 Vynhel · ${p.slogan || '陪拍作品展示'}`,
       path: '/pages/home/index',
     };
   },

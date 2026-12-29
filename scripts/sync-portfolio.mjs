@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PORTFOLIO_DIR = path.join(ROOT, 'portfolio');
 const IMAGES_DIR = path.join(PORTFOLIO_DIR, 'images');
 const WORKS_FILE = path.join(PORTFOLIO_DIR, 'works.json');
-const MINIAPP_CONFIG = path.join(ROOT, 'WeChatProjects', 'Trifluis', 'config', 'index.js');
+const MINIAPP_CONFIG = path.join(ROOT, 'WeChatProjects', 'Vynhel', 'config', 'index.js');
 
 loadDotEnv(); // 先读 .env，下面的常量才能取到里面的值
 

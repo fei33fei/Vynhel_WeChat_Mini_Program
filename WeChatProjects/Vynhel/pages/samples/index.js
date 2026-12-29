@@ -48,7 +48,7 @@ Page({
     const app = getApp();
     const p = (app && app.globalData.profile) || {};
     return {
-      title: `三水 Trifluis · ${p.slogan || '陪拍作品展示'}`,
+      title: `云禾 Vynhel · ${p.slogan || '陪拍作品展示'}`,
       path: '/pages/samples/index',
     };
   },

@@ -4,10 +4,10 @@
 | --- | --- |
 | 文档名称 | 实现任务清单 |
 | 创建日期 | 2026-08-18 |
-| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/spec.md) |
+| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/spec.md) |
 | 状态 | 代码完成，待云环境联调 |
 
-> ⚠️ 2026-11-04 样片模块改版：原 T20 / T32 / T34 / T36（分类侧栏 + `sample-grid`）已作废并删除，改为「双列瀑布流 + 左上角发布占位格 + 作品组上传」，任务与验收见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Trifluis/docs/sample-waterfall.md) 与 checklist §二。
+> ⚠️ 2026-11-04 样片模块改版：原 T20 / T32 / T34 / T36（分类侧栏 + `sample-grid`）已作废并删除，改为「双列瀑布流 + 左上角发布占位格 + 作品组上传」，任务与验收见 [docs/sample-waterfall.md](file:///d:/Fey/Desktop/code/陪拍作品展示小程序/WeChatProjects/Vynhel/docs/sample-waterfall.md) 与 checklist §二。
 
 ---
 
@@ -59,7 +59,7 @@
 - [ ] **T11** — 在 CMS 创建模型「样片分类」对应 `sample_categories`：文本 `name`、数字 `order`、开关 `visible`（depends on T06）
 - [ ] **T12** — 在 CMS 创建模型「作品样片」对应 `samples`：关联字段 `categoryId` → 样片分类、图片 `imageFileId`、图片 `thumbFileId`、文本 `caption`、数字 `order`、开关 `visible`（depends on T06, T11）
 - [ ] **T13** — 在 CMS 创建模型「日程安排」对应 `schedule`：日期 `date`、文本 `city`、多选/自定义 `slots`、开关 `available`、文本 `note`（depends on T06）
-- [ ] **T14** — 通过 CMS 录入测试数据：1 条 profile（昵称「三水 Trifluis」）、2 篇 home_articles、4 个分类、每分类 4~6 张 samples、5~8 条 schedule（含可约 / 不可约 / 已过期三种状态）
+- [ ] **T14** — 通过 CMS 录入测试数据：1 条 profile（昵称「云禾 Vynhel」）、2 篇 home_articles、4 个分类、每分类 4~6 张 samples、5~8 条 schedule（含可约 / 不可约 / 已过期三种状态）
 
 ---
 
@@ -117,7 +117,7 @@
 ## 阶段 H：细节打磨
 
 - [ ] **T41** — 三页统一骨架占位组件：抽到 `components/skeleton/index.*` 复用（depends on T19, T20, T21）
-- [ ] **T42** — 三页 `onShareAppMessage` 配置分享：标题用「三水 Trifluis · ${slogan}」，path 回当前页（file: pages/home/index.js, pages/samples/index.js, pages/schedule/index.js）
+- [ ] **T42** — 三页 `onShareAppMessage` 配置分享：标题用「云禾 Vynhel · ${slogan}」，path 回当前页（file: pages/home/index.js, pages/samples/index.js, pages/schedule/index.js）
 - [ ] **T43** — `app.less` 增加全局 `.rich-text-content` 样式，统一 `rich-text` 内 p/img/h2 排版（file: app.less）
 - [ ] **T44** — `pages/samples` 实现 50 张以上自动分页：`onReachBottom` 加载下一页，`{ hasMore, loading }` 状态控制（file: pages/samples/index.js）
 

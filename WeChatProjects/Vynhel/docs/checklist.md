@@ -4,8 +4,8 @@
 | --- | --- |
 | 文档名称 | 验收清单 |
 | 创建日期 | 2026-08-18 |
-| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/spec.md) |
-| 对应任务 | [docs/tasks.md](file:///d:/Fey/Desktop/code/WeChatProjects/Trifluis/docs/tasks.md) |
+| 对应规范 | [docs/spec.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/spec.md) |
+| 对应任务 | [docs/tasks.md](file:///d:/Fey/Desktop/code/WeChatProjects/Vynhel/docs/tasks.md) |
 | 状态 | 代码完成，待云环境与运行时验收 |
 
 > 验收方式：每项打勾即通过；任何 ✗ 必须记录原因并返工。
@@ -154,7 +154,7 @@
 
 ### 分享
 - [ ] 三页均配置 `onShareAppMessage`
-- [ ] 分享标题为「三水 Trifluis · ${slogan}」
+- [ ] 分享标题为「云禾 Vynhel · ${slogan}」
 
 ---
 
